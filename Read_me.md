@@ -1,4 +1,4 @@
-# Storage Estimator
+# Storage Estimator - feature version.
 
 ## Purpose
 A Python program that estimates storage requirements based on user inputs.
