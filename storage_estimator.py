@@ -1,12 +1,41 @@
-student_name = "Ayesha"
-file_count = 20
-average_size_mb = 50.0
-backup_required = True
+number_of_files = int(input("Number of files: "))
+while number_of_files <= 0:
+    print("Number of files must be greater than zero.")
+    number_of_files = int(input("Number of files: "))
  
-print(student_name)
-print(file_count)
-print(average_size_mb)
-print(backup_required)
-print(type(file_count))
-print(type(average_size_mb))
-print("goodbye, see you soon")
+available_gb = float(input("Available storage (GB): "))
+while available_gb <= 0:
+    print("Available storage must be positive.")
+    available_gb = float(input("Available storage (GB): "))
+ 
+speed_mbps = float(input("Transfer speed (Mbps): "))
+while speed_mbps <= 0:
+    print("Transfer speed must be positive.")
+    speed_mbps = float(input("Transfer speed (Mbps): "))
+ 
+total_mb = 0
+for file_number in range(1, number_of_files + 1):
+    file_mb = float(input("Size of file " + str(file_number) + " (MB): "))
+    while file_mb <= 0:
+        print("File size must be positive.")
+        file_mb = float(input("Re-enter file size (MB): "))
+    total_mb = total_mb + file_mb
+ 
+total_gb = total_mb / 1024
+transfer_seconds = (total_mb * 8) / speed_mbps
+ 
+if total_gb <= available_gb:
+    print("Storage result: FITS")
+    print("Remaining GB:", round(available_gb - total_gb, 2))
+else:
+    print("Storage result: DOES NOT FIT")
+    print("Shortfall GB:", round(total_gb - available_gb, 2))
+ 
+if transfer_seconds < 60:
+    print("Transfer category: short")
+elif transfer_seconds <= 600:
+    print("Transfer category: moderate")
+else:
+    
+    print("Transfer category: long")
+    total = 0
